@@ -1,0 +1,18 @@
+# Yosys Synthesis Script for uart_tx (SkyWater 130nm HD)
+read_verilog /mnt/c/Users/surya/Documents/learn_asic/uart_tx/src/uart_tx.v
+hierarchy -check -top uart_tx
+
+# Generic RTL synthesis
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+
+# Map flip-flops and combinational logic to sky130hd standard cells
+dfflibmap -liberty /opt/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /opt/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -D 10000
+clean
+
+# Report area & cell usage
+stat -liberty /opt/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Write gate-level netlist
+write_verilog -noattr /mnt/c/Users/surya/Documents/learn_asic/uart_tx/build/uart_tx_synth.v

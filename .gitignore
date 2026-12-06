@@ -1,0 +1,10 @@
+# Simulation binaries & waveform dumps
+*.vvp
+*.vcd
+
+# Third-party PDK LEF copy needed only for KLayout def2stream
+uart_tx/build/merged.lef
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
